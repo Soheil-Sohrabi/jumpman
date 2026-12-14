@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jumpman | Basketball shoe in four colourways</title>
+<link rel="icon" href="/favicon.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="description" content="A basketball shoe product page: pick a colourway, choose your size and add it to the cart.">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Krona+One&family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--red:#e3121b;--bg:#0b0b0b;--line:#2a1610;--c:#e3121b;--ct:#e3121b}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:#fff;font-family:Inter,system-ui,sans-serif;overflow-x:hidden;min-height:100vh}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+a{color:inherit;text-decoration:none}
+.stage{position:relative;min-height:100vh;display:flex;flex-direction:column;overflow:hidden;isolation:isolate;background:var(--bg)}
+.waves{position:absolute;inset:0;z-index:-2;opacity:.9}
+.ghost{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:'Inter';font-weight:900;font-size:min(26vw,380px);letter-spacing:-.04em;color:#151515;white-space:nowrap;z-index:-1;user-select:none}
+.glow{position:absolute;width:60vmin;height:60vmin;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--c) 45%,transparent),transparent 65%);filter:blur(30px);z-index:-1;transition:background .6s}
+header{display:flex;align-items:center;gap:30px;padding:30px 5vw}
+.brand{font-family:'Krona One';font-size:14px;letter-spacing:.06em;display:flex;align-items:center;gap:10px}
+.brand b{width:34px;height:34px;border-radius:50%;background:var(--c);display:grid;place-items:center;font-style:italic;color:var(--on,#fff);transition:background .5s}
+nav{display:flex;gap:46px;margin:0 auto;font-weight:800;letter-spacing:.32em;font-size:13px}
+nav a{position:relative;padding-bottom:8px}
+nav a:after{content:"";position:absolute;left:0;right:.32em;bottom:0;height:2px;background:var(--c);transform:scaleX(0);transition:transform .3s}
+nav a:hover:after,nav a.on:after{transform:scaleX(1)}
+.icons{display:flex;gap:18px;align-items:center}
+.ib{position:relative;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;transition:background .2s}
+.ib:hover{background:#1c1c1c}
+.ib svg{width:20px}
+.ib i{position:absolute;top:2px;right:0;background:var(--c);font-style:normal;font-size:10px;font-weight:800;min-width:17px;height:17px;border-radius:9px;display:grid;place-items:center;color:var(--on,#fff)}
+@media (max-width:900px){nav{display:none}.icons{margin-left:auto}}
+main{flex:1;display:grid;grid-template-columns:1fr;align-items:center;padding:0 5vw}
+.center{position:relative;height:min(62vh,560px)}
+.title{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+.t1{font-family:'Krona One';font-size:min(10.5vw,150px);color:var(--ct);line-height:.9;transform:skewX(-8deg);transition:color .5s}
+.t1 small{display:block;font-family:Inter;font-weight:600;font-size:min(2vw,20px);color:#fff;letter-spacing:.9em;transform:none;margin-top:18px}
+.t2{font-family:'Krona One';font-size:min(10.5vw,150px);line-height:.9;transform:skewX(-8deg);background:linear-gradient(90deg,#555,#fff 55%);-webkit-background-clip:text;background-clip:text;color:transparent;text-align:right}
+.t2 small{display:block;font-family:Inter;font-weight:800;font-size:min(2.2vw,24px);color:var(--ct);letter-spacing:.2em;-webkit-text-fill-color:var(--ct);margin-bottom:6px;transition:color .5s}
+.shoe{position:absolute;left:50%;top:50%;width:min(44vw,600px);transform:translate(-50%,-50%) rotate(-12deg);filter:drop-shadow(0 40px 40px rgba(0,0,0,.7));transition:transform .6s cubic-bezier(.2,.8,.2,1);cursor:grab;touch-action:pan-y}
+.shoe img{width:100%;height:auto;display:block;transition:opacity .35s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.shoe img.out{opacity:0;transform:translateX(-40px) scale(.96)}
+.shoe:hover{transform:translate(-50%,-53%) rotate(-9deg) scale(1.03)}
+.views{display:flex;flex-direction:column;gap:16px}
+.views button{width:12px;height:12px;border-radius:50%;background:#444;transition:background .3s,transform .3s}
+.views button[aria-pressed=true]{background:#fff;transform:scale(1.3)}
+.views button:hover{background:#999}
+.price{position:absolute;right:3%;bottom:4%;display:flex;gap:12px;align-items:center}
+.price .ex{position:absolute;top:-38px;right:20px;background:var(--c);font-size:12px;padding:6px 12px;border-radius:6px;color:var(--on,#fff);transition:background .5s}
+.price b{font-family:'Krona One';font-size:34px;color:var(--ct);transition:color .5s}
+.price span{font-weight:800;letter-spacing:.12em;line-height:1.2;font-size:15px}
+@media (max-width:900px){main{grid-template-columns:1fr}.views{flex-direction:row;justify-content:center;margin:12px 0}.center{height:58vh}.shoe{width:92vw}.title{flex-direction:column;justify-content:space-between;padding:20px 0}.t2{text-align:center}.t1{text-align:center}.price{position:static;justify-content:center;margin-top:10px}.price .ex{display:none}}
+.bottom{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:30px;align-items:end;padding:10px 5vw 40px}
+.lbl{font-weight:900;letter-spacing:.12em;font-size:13px;margin-bottom:14px}
+.cols{display:flex;gap:16px}
+.col{width:96px;height:72px;border-radius:14px;display:grid;place-items:center;border:2px solid transparent;transition:border-color .2s,transform .2s,background .2s}
+.col:hover{transform:translateY(-4px);background:#161616}
+.col[aria-pressed=true]{border-color:var(--c);background:#161616}
+.col img{width:82px;transform:rotate(-10deg)}
+.sizes{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.sz{width:46px;height:38px;border-radius:8px;border:1px solid #333;font-weight:600;font-size:13px;transition:all .2s}
+.sz:hover{border-color:#fff}
+.sz[aria-pressed=true]{background:#fff;color:#000;border-color:#fff}
+.sz:disabled{opacity:.3;text-decoration:line-through;cursor:not-allowed}
+.acts{display:flex;gap:20px;justify-content:center}
+.b1,.b2{padding:20px 0;width:170px;font-weight:900;letter-spacing:.1em;font-size:14px;transition:transform .2s,background .2s,color .2s}
+.b1{background:#fff;color:#000}.b1:hover{background:var(--c);color:var(--on,#fff)}
+.b2{border:1px solid #fff}.b2:hover{background:#fff;color:#000}
+.b1:active,.b2:active{transform:scale(.97)}
+.insp p{color:#cfcfcf;line-height:1.7;font-size:14px;max-width:340px}
+.err{color:var(--ct);font-weight:600;font-size:13px;margin-top:10px;min-height:18px;text-align:center}
+@media (max-width:900px){.center{margin-bottom:64px}.price{position:absolute!important;left:0;right:0;bottom:-58px;top:auto}.cols{gap:10px}.col{width:74px;height:60px}.col img{width:66px}.sz{width:40px}.bottom{grid-template-columns:minmax(0,1fr);text-align:left}.acts{justify-content:flex-start}}
+/* cart */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .3s;z-index:20}
+.scrim.on{opacity:1;pointer-events:auto}
+.cart{position:fixed;top:0;right:0;bottom:0;width:min(400px,100%);background:#141414;z-index:21;transform:translateX(100%);transition:transform .4s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;padding:26px}
+.cart.on{transform:none}
+.cart h2{font-family:'Krona One';font-size:18px;display:flex;justify-content:space-between;align-items:center}
+.cart ul{list-style:none;padding:0;flex:1;overflow:auto;margin-top:20px}
+.cart li{display:grid;grid-template-columns:90px 1fr auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid #262626;font-size:14px}
+.cart li img{width:90px;transform:rotate(-10deg)}
+.cart li small{color:#999;display:block}
+.rm{color:#999;font-size:12px;text-decoration:underline}
+.tot{display:flex;justify-content:space-between;font-weight:800;font-size:18px;padding:18px 0}
+.cart .b1{width:100%}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,140px);background:#fff;color:#000;padding:14px 22px;font-weight:600;transition:transform .4s;z-index:30}
+.toast.on{transform:translate(-50%,0)}
+.foot{text-align:center;font-size:11px;color:#777;padding:0 20px 18px}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<link rel="canonical" href="https://jumpman-soheil.netlify.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Jumpman Shoe Page">
+<meta property="og:title" content="Jumpman Shoe Page | Website by Soheil Sohrabi">
+<meta property="og:description" content="Basketball shoe product page: four Jumpman 2021 colourways that repaint the page, swipe to switch and a size-checked cart.">
+<meta property="og:url" content="https://jumpman-soheil.netlify.app/">
+<meta property="og:image" content="https://soheilsohrabi.com/assets/og/jumpman.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Jumpman Shoe Page website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Jumpman Shoe Page | Website by Soheil Sohrabi">
+<meta name="twitter:description" content="Basketball shoe product page: four Jumpman 2021 colourways that repaint the page, swipe to switch and a size-checked cart.">
+<meta name="twitter:image" content="https://soheilsohrabi.com/assets/og/jumpman.jpg">
+</head>
+<body>
+<div class="stage" id="stage">
+  <svg class="waves" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#3a1a0e" stroke-width="2"><path d="M-50 140C250 60 420 320 720 260S1180 40 1500 140"/><path d="M-50 760C260 700 380 520 700 600S1200 860 1500 720"/><path d="M200 -40C260 300 120 520 300 940"/><path d="M1180 -40C1120 260 1320 560 1160 940"/></g></svg>
+  <div class="glow" id="glow"></div>
+  <div class="ghost" aria-hidden="true">JUMPMAN</div>
+  <header>
+    <a class="brand" href="#"><b>J</b>JUMPMAN</a>
+    <nav aria-label="Main"><a href="#" class="on">HOME</a><a href="#">MAN</a><a href="#">WOMAN</a><a href="#">KIDS</a><a href="#">SALE</a></nav>
+    <div class="icons"><button class="ib" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg></button>
+      <button class="ib" id="cartb" aria-label="Open cart"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 4h2l2.4 10.2A2 2 0 0 0 9.3 16H18a2 2 0 0 0 1.9-1.4L22 8H6.2"/><circle cx="9.5" cy="20" r="1.6"/><circle cx="17.5" cy="20" r="1.6"/></svg><i id="cn">0</i></button></div>
+  </header>
+  <main>
+    <div class="center">
+      <div class="title" aria-hidden="true"><div class="t1">Jump<small>Basketball shoe</small></div><div class="t2"><small>2021 PF</small>man</div></div>
+      <div class="shoe" id="shoe"><img id="shoeimg" src="img/jm-red.webp" alt="Jumpman 2021 in White / University Red, side view" width="1264" height="762"></div>
+      <div class="price"><span class="ex">exclusive</span><b id="price">£105</b><span>JUMPMAN<br>2021 PF</span></div>
+    </div>
+  </main>
+  <h1 style="position:absolute;left:-9999px">Jumpman 2021 PF basketball shoe</h1>
+  <section class="bottom">
+    <div><p class="lbl">CHOOSE COLOR :</p><div class="cols" id="cols" role="group" aria-label="Colourway"></div>
+      <div class="sizes" id="sizes" role="group" aria-label="Size (UK)"></div></div>
+    <div><div class="acts"><button class="b1" id="add">ADD TO CART</button><button class="b2" id="buy">BUY NOW</button></div><p class="err" id="err" role="alert"></p></div>
+    <div class="insp"><p class="lbl">INSPIRATION</p><p>Built for quick cuts and hard landings: a breathable mesh upper, a sweeping cage of overlays for lockdown and a bold heel pod for cushioning. Four colourways, one shoe.</p></div>
+  </section>
+  <p class="foot">Product page concept designed and coded by Soheil Sohrabi. Demo only, nothing is sold.</p>
+</div>
+<div class="scrim" id="scrim"></div>
+<aside class="cart" id="cart" aria-label="Cart" aria-hidden="true"><h2>CART <button class="ib" id="cx" aria-label="Close cart">&times;</button></h2><ul id="lines"></ul><p class="tot"><span>Total</span><span id="tot">£0</span></p><button class="b1" id="co">CHECKOUT</button></aside>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const C=[{k:'red',n:'White / University Red',hex:'#e3121b',t:'#ff2a33'},{k:'purple',n:'White / Court Purple',hex:'#6a4cff',t:'#8a70ff'},{k:'royal',n:'Black / Game Royal',hex:'#1a8cff',t:'#3a9dff'},{k:'volt',n:'Black / Volt',hex:'#c6e21a',t:'#d4ef2a'}];
+const SIZES=[6,7,8,9,10,11,12],SOLD={purple:[6],royal:[12]};
+let col=C[0],size=null,cart=JSON.parse(localStorage.getItem('jm.cart')||'[]').filter(x=>C.some(c=>c.k===x.c));
+const $=s=>document.querySelector(s),src=c=>`img/jm-${c.k}.webp`;
+C.forEach(c=>{const i=new Image();i.src=src(c)});
+$('#cols').innerHTML=C.map((c,i)=>`<button class="col" data-c="${i}" aria-pressed="${i===0}" aria-label="${c.n}"><img src="${src(c)}" alt=""></button>`).join('');
+function sizes(){$('#sizes').innerHTML=SIZES.map(s=>{const sold=(SOLD[col.k]||[]).includes(s);return `<button class="sz" data-s="${s}" aria-pressed="${size===s}" ${sold?'disabled aria-label="UK '+s+', sold out"':''}>${s}</button>`}).join('')}
+function paint(){const img=$('#shoeimg');img.classList.add('out');setTimeout(()=>{img.src=src(col);img.alt=`Jumpman 2021 in ${col.n}, side view`;img.classList.remove('out')},200);
+ const r=document.documentElement.style;r.setProperty('--c',col.hex);r.setProperty('--ct',col.t);r.setProperty('--on',col.k==='volt'?'#000':'#fff')}
+function pick(i){col=C[i];document.querySelectorAll('.col').forEach((x,j)=>x.setAttribute('aria-pressed',j===i));if((SOLD[col.k]||[]).includes(size))size=null;sizes();paint()}
+$('#cols').onclick=e=>{const b=e.target.closest('[data-c]');if(b)pick(+b.dataset.c)};
+$('#sizes').onclick=e=>{const b=e.target.closest('[data-s]');if(!b||b.disabled)return;size=+b.dataset.s;$('#err').textContent='';sizes()};
+// swipe the shoe to change colourway
+let sx=null;$('#shoe').onpointerdown=e=>sx=e.clientX;window.addEventListener('pointerup',e=>{if(sx==null)return;const d=e.clientX-sx;sx=null;if(Math.abs(d)<40)return;pick((C.indexOf(col)+(d<0?1:C.length-1))%C.length)});
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2400)}
+function save(){localStorage.setItem('jm.cart',JSON.stringify(cart));$('#cn').textContent=cart.length;let t=0;
+ $('#lines').innerHTML=cart.length?cart.map((x,i)=>{t+=105;const c=C.find(c=>c.k===x.c);return `<li><img src="${src(c)}" alt=""><div><b>Jumpman 2021 PF</b><small>${c.n} · UK ${x.s}</small><button class="rm" data-r="${i}">Remove</button></div><b>£105</b></li>`}).join(''):'<li style="display:block;color:#999">Your cart is empty.</li>';$('#tot').textContent='£'+t}
+function add(){if(!size){$('#err').textContent='Pick a size first.';$('#sizes').animate([{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'none'}],{duration:300});return false}cart.push({c:col.k,s:size});save();toast(`Added ${col.n}, UK ${size}`);return true}
+$('#add').onclick=add;$('#buy').onclick=()=>{if(add())open(true)};
+const open=o=>{$('#cart').classList.toggle('on',o);$('#scrim').classList.toggle('on',o);$('#cart').setAttribute('aria-hidden',!o)};
+$('#cartb').onclick=()=>open(true);$('#cx').onclick=()=>open(false);$('#scrim').onclick=()=>open(false);document.addEventListener('keydown',e=>{if(e.key==='Escape')open(false)});
+$('#lines').onclick=e=>{const r=e.target.closest('[data-r]');if(r){cart.splice(+r.dataset.r,1);save()}};
+$('#co').onclick=()=>{if(!cart.length)return toast('Your cart is empty');cart=[];save();open(false);toast('Demo order placed. Nothing was charged.')};
+sizes();save();
+</script>
+</body>
+</html>
