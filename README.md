@@ -8,7 +8,7 @@ Basketball shoe product page: four Jumpman 2021 colourways that repaint the page
 
 ## About
 
-A single-product page for a basketball shoe, built from my Figma design with the huge two-tone headline behind the shoe.
+A single-product page for a basketball shoe, built from a Figma Community design with the huge two-tone headline behind the shoe.
 
 Picking one of the four Jumpman 2021 colourways, or swiping the shoe, swaps the photo and repaints the whole page, and sold-out sizes are blocked before it goes into the cart.
 
@@ -21,7 +21,7 @@ Picking one of the four Jumpman 2021 colourways, or swiping the shoe, swaps the 
 
 ## Built with
 
-HTML, CSS, JavaScript (designed in Figma)
+HTML, CSS, JavaScript (from a Figma Community design)
 
 ## Run it on your computer
 
@@ -38,6 +38,10 @@ npx serve .
 | `archivo.woff2` | font |
 | `img/` | images |
 | `index.html` | the page |
+
+## Design credit
+
+Design: [Jordan Shoes Website Design Concept UI](https://www.figma.com/community/file/1027926759206385967) by **Nickelfox Design**, from Figma Community, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changed and turned into a working site in code.
 
 ## Author
 
